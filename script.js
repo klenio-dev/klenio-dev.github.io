@@ -1,6 +1,6 @@
 const cards = document.querySelectorAll('.card');
 
-if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (!('IntersectionObserver' in window)) {
   cards.forEach(card => card.classList.add('visible'));
 } else {
   document.documentElement.classList.add('js');

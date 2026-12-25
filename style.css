@@ -149,7 +149,7 @@ h1 {
   background: linear-gradient(180deg, #fff 30%, #a1a1aa);
   background-clip: text;
   color: transparent;
-  font-size: clamp(4rem, 11vw, 7.5rem);
+  font-size: clamp(3.5rem, 10vw, 6.75rem);
   font-weight: 600;
   letter-spacing: -0.085em;
   line-height: 0.98;
@@ -175,8 +175,8 @@ h1 {
 .hero img {
   display: block;
   order: -1;
-  width: 144px;
-  height: 144px;
+  width: 220px;
+  height: 220px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   object-fit: cover;
@@ -302,6 +302,16 @@ html.js .card:not(.visible) {
     transform: translateY(18px);
   }
 
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -338,8 +348,8 @@ html.js .card:not(.visible) {
   }
 
   .hero img {
-    width: 120px;
-    height: 120px;
+    width: 180px;
+    height: 180px;
   }
 
   .description {
@@ -374,8 +384,8 @@ html.js .card:not(.visible) {
   }
 
   .hero img {
-    width: 104px;
-    height: 104px;
+    width: 160px;
+    height: 160px;
   }
 
   main {
@@ -389,11 +399,42 @@ html.js .card:not(.visible) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .hero img,
+  .tag,
+  h1,
+  .subtitle,
+  .description {
+    animation-name: fade-in !important;
+    animation-duration: 320ms !important;
+    animation-delay: 0ms !important;
+    animation-timing-function: ease !important;
+  }
+
+  .tag::before {
+    animation: none;
+  }
+
+  .social-link,
+  .social-link:hover,
+  .social-link:active,
+  .social-link:hover svg,
+  .skills span:hover,
+  .skills span:active,
+  .card:hover {
+    transform: none;
+  }
+
+  .card {
+    transition: opacity 320ms ease, border-color 150ms ease;
+  }
+
+  .social-link,
+  .social-link svg,
+  .skills span {
+    transition-duration: 150ms;
+  }
+
+  html.js .card:not(.visible) {
+    transform: none;
   }
 }
