@@ -1,10 +1,18 @@
 const cards = document.querySelectorAll('.card');
 
-window.addEventListener('scroll', () => {
-  cards.forEach(card => {
-    const top = card.getBoundingClientRect().top;
-    if (top < window.innerHeight - 50) {
-      card.classList.add('visible');
-    }
+if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  cards.forEach(card => card.classList.add('visible'));
+} else {
+  document.documentElement.classList.add('js');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
   });
-});
+
+  cards.forEach(card => observer.observe(card));
+}
