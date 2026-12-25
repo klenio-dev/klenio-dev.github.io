@@ -175,8 +175,8 @@ h1 {
 .hero img {
   display: block;
   order: -1;
-  width: 168px;
-  height: 168px;
+  width: 220px;
+  height: 220px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   object-fit: cover;
@@ -348,8 +348,8 @@ html.js .card:not(.visible) {
   }
 
   .hero img {
-    width: 136px;
-    height: 136px;
+    width: 180px;
+    height: 180px;
   }
 
   .description {
@@ -384,8 +384,8 @@ html.js .card:not(.visible) {
   }
 
   .hero img {
-    width: 116px;
-    height: 116px;
+    width: 160px;
+    height: 160px;
   }
 
   main {
